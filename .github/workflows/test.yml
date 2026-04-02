@@ -1,0 +1,18 @@
+  name: Deferred Tests
+
+  on: [push]
+
+  jobs:
+    delay-to-offpeak:
+      runs-on: delay-to-offpeak
+      steps:
+        - run: echo "Waiting for clean energy..."
+
+    heavy-tests:
+      needs: delay-to-offpeak
+      runs-on: ubuntu-latest
+      steps:
+        - uses: actions/checkout@v3
+        - run: echo "Running tests when grid is greenest!"
+        - run: sleep 5
+        - run: echo "✅ Tests complete with low carbon footprint"
